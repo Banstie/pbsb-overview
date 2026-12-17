@@ -685,9 +685,9 @@
           <p data-i18n="c3_p">In standard train/test evaluation, permuting labels separately within the training split and the held-out test split preserves class counts and exact exchangeability of observed and permuted scores.</p>
         </div>
         <div class="card">
-          <span class="card-tag">Lean 4 + SymPy</span>
-          <h3 data-i18n="c4_t">Auxiliary Formal &amp; Exact Verification</h3>
-          <p data-i18n="c4_p">Complementing the paper's proofs, 14 auxiliary discrete lemmas are machine-checked in pure Lean 4 (zero sorry, zero custom axioms) alongside SymPy Beta-integral and exact Fraction DP audits.</p>
+          <span class="card-tag">Def. 1 &amp; App. B</span>
+          <h3 data-i18n="c4_t">Exact Pre-Audit of Risk &amp; Fixed-B Discordance</h3>
+          <p data-i18n="c4_p">The O(B_max²) forward recursion evaluates rejection power g(p), expected cost E_p[τ], and pathwise discordance D(p) before fitting any model. Note: PBSB is a fixed-horizon decision rule (not anytime-valid).</p>
         </div>
       </div>
     </div>
@@ -713,7 +713,7 @@
 
         <div class="viz-layout">
           <div class="svg-frame">
-            <svg id="boundary-svg" viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PBSB sequential stopping regions schematic">
+            <svg id="boundary-svg" viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact PBSB binomial quantile stopping boundaries for alpha=0.05 and B_max=999">
               <defs>
                 <linearGradient id="futGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#be123c" stop-opacity="0.14"/>
@@ -734,31 +734,31 @@
               <line x1="284" y1="20" x2="284" y2="256" stroke="#f1f5f9" stroke-width="1"/>
               <line x1="399" y1="20" x2="399" y2="256" stroke="#f1f5f9" stroke-width="1"/>
 
-              <!-- Shaded Regions (updated by JS per preset) -->
+              <!-- Shaded Regions (exact binomial quantiles updated by JS per preset) -->
               <path id="svg-fut-area" d="" fill="url(#futGrad)"/>
               <path id="svg-eff-area" d="" fill="url(#effGrad)"/>
 
-              <!-- Boundary Curves -->
-              <path id="svg-fut-line" d="" fill="none" stroke="#be123c" stroke-width="2.4"/>
-              <path id="svg-eff-line" d="" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+              <!-- Exact Binomial Quantile Boundary Curves -->
+              <path id="svg-fut-line" d="" fill="none" stroke="#be123c" stroke-width="2.1"/>
+              <path id="svg-eff-line" d="" fill="none" stroke="#0f766e" stroke-width="2.1"/>
 
-              <!-- Terminal Fixed-B line -->
+              <!-- Terminal Fixed-B line & exact k=49 dot (y = 256 - 236*49/80 = 111.4) -->
               <line x1="514" y1="20" x2="514" y2="256" stroke="#102a43" stroke-width="2" stroke-dasharray="4 3"/>
-              <circle cx="514" cy="116" r="4" fill="#102a43"/>
+              <circle cx="514" cy="111.4" r="4" fill="#102a43"/>
 
               <!-- Illustrative sample paths -->
-              <!-- Null path hitting futility quickly -->
-              <path id="svg-null-path" d="M 54 256 L 62 232 L 70 210 L 78 196" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="3 2"/>
-              <circle id="svg-null-dot" cx="78" cy="196" r="4.5" fill="#be123c"/>
-              <!-- Strong signal path hitting efficacy early -->
-              <path id="svg-sig-path" d="M 54 256 L 86 256" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="3 2"/>
-              <circle id="svg-sig-dot" cx="86" cy="256" r="4.5" fill="#0f766e"/>
+              <!-- Null path hitting exact futility boundary quickly -->
+              <path id="svg-null-path" d="" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle id="svg-null-dot" cx="63.2" cy="247.2" r="4.2" fill="#be123c"/>
+              <!-- Strong signal path (R=0) hitting exact b_min -->
+              <path id="svg-sig-path" d="" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="3 2"/>
+              <circle id="svg-sig-dot" cx="75.2" cy="256" r="4.2" fill="#0f766e"/>
 
               <!-- Region Labels -->
-              <text id="lbl-fut" x="155" y="54" fill="#9f1239" font-size="11.5" font-weight="600">Futility Region (Early Non-Reject)</text>
-              <text id="lbl-cont" x="260" y="136" fill="#475569" font-size="11.5" font-weight="500">Continue Sampling</text>
-              <text id="lbl-eff" x="275" y="238" fill="#0f766e" font-size="11.5" font-weight="600">Efficacy Region (Early Reject)</text>
-              <text id="lbl-term" x="454" y="110" fill="#102a43" font-size="10.5" font-weight="600">k = 49 (Fixed-B)</text>
+              <text id="lbl-fut" x="108" y="64" fill="#9f1239" font-size="11.5" font-weight="600">Futility Region (Early Non-Reject)</text>
+              <text id="lbl-cont" x="308" y="160" fill="#475569" font-size="11" font-weight="500">Continue</text>
+              <text id="lbl-eff" x="305" y="236" fill="#0f766e" font-size="11.5" font-weight="600">Efficacy Region (Early Reject)</text>
+              <text id="lbl-term" x="454" y="104" fill="#102a43" font-size="10.2" font-weight="600">k = 49 (Fixed-B)</text>
 
               <!-- Axes labels -->
               <text x="54" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">0</text>
@@ -852,15 +852,15 @@
             <rect x="138" y="129" width="142" height="16" rx="4" fill="#64748b"/>
             <text x="286" y="141" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">59</text>
 
-            <!-- F-R mixture: 39 -> 127 -->
-            <text x="130" y="170" font-size="11" fill="#475569" text-anchor="end">F–R mixture</text>
-            <rect x="138" y="158" width="127" height="16" rx="4" fill="#64748b"/>
-            <text x="271" y="170" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">39</text>
-
             <!-- PBSB-conservative: 44 -> 132 -->
-            <text x="130" y="199" font-size="11" font-weight="600" fill="#102a43" text-anchor="end">PBSB-conservative</text>
-            <rect x="138" y="187" width="132" height="16" rx="4" fill="#14b8a6"/>
-            <text x="276" y="199" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">44</text>
+            <text x="130" y="170" font-size="11" font-weight="600" fill="#102a43" text-anchor="end">PBSB-conservative</text>
+            <rect x="138" y="158" width="132" height="16" rx="4" fill="#14b8a6"/>
+            <text x="276" y="170" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">44</text>
+
+            <!-- F-R mixture: 39 -> 127 -->
+            <text x="130" y="199" font-size="11" fill="#475569" text-anchor="end">F–R mixture</text>
+            <rect x="138" y="187" width="127" height="16" rx="4" fill="#64748b"/>
+            <text x="271" y="199" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">39</text>
 
             <!-- PBSB-balanced: 23 -> 109 -->
             <text x="130" y="228" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">PBSB-balanced ★</text>
@@ -1030,8 +1030,8 @@ res = <span class="fn">ml_permutation_test</span>(
         c2_p: "Decisions are monotone in every parameter. For fixed futility parameters (γ_fut, r_min), calibrating a_eff via 1D search hits size ≤ α while minimizing expected permutations at every true p-value within that one-parameter subfamily.",
         c3_t: "Stratified Within-Split Exchangeability",
         c3_p: "In standard train/test evaluation, permuting labels separately within the training split and the held-out test split preserves class counts and exact exchangeability of observed and permuted scores.",
-        c4_t: "Auxiliary Formal & Exact Verification",
-        c4_p: "Complementing the paper's proofs, 14 auxiliary discrete lemmas are machine-checked in pure Lean 4 (zero sorry, zero custom axioms) alongside SymPy Beta-integral and exact Fraction DP audits.",
+        c4_t: "Exact Pre-Audit of Risk & Fixed-B Discordance",
+        c4_p: "The O(B_max²) forward recursion evaluates rejection power g(p), expected cost E_p[τ], and pathwise discordance D(p) before fitting any model. Note: PBSB is a fixed-horizon decision rule (not anytime-valid).",
         pre_kicker: "Interactive Intuition",
         pre_title: "Calibrated Presets & Stopping Regions (α = 0.05, B_max = 999)",
         pre_desc: "Switch between the three calibrated presets to inspect their exact Pólya-urn operating characteristics and see how PBSB stops early in both clear-signal and null regimes.",
@@ -1059,7 +1059,7 @@ res = <span class="fn">ml_permutation_test</span>(
         btn_copy: "Copy",
         footer_text: "PBSB Public Project Overview (<code>Banstie/pbsb-overview</code>) · Full code &amp; citation details will be released at <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a> upon publication.",
         svg_fut: "Futility Region (Early Non-Reject)",
-        svg_cont: "Continue Sampling",
+        svg_cont: "Continue",
         svg_eff: "Efficacy Region (Early Reject)",
         svg_xaxis: "Permutations completed (b)",
         svg_yaxis: "Exceedances (R_b)",
@@ -1097,8 +1097,8 @@ res = <span class="fn">ml_permutation_test</span>(
         c2_p: "決策對三個參數皆具單調性；固定無效參數 (γ_fut, r_min) 後，一維搜尋即可將效力參數 a_eff 校準至 ≤ α，並在該子族內於每個真實 p 值下最小化期望置換次數。",
         c3_t: "分層切分內部置換之可交換性",
         c3_p: "針對標準機器學習分層 train/test 切分，分別在訓練集與測試集內部獨立置換標籤可保留各類別個數，使觀測分數與置換分數嚴格滿足可交換性。",
-        c4_t: "Lean 4 與 SymPy 輔助形式核對",
-        c4_p: "除論文手寫證明外，並以純 Lean 4 核對 14 項抽象／離散輔助引理（零 sorry、零自訂公理），輔以 SymPy Beta 積分與精確有理數（Fraction）動態規劃驗證。",
+        c4_t: "精確風險與 Fixed-B 歧異率事前評估",
+        c4_p: "透過 O(B_max²) 前向動態規劃，在訓練模型前即可精確評估檢定力 g(p)、期望成本 E_p[τ] 與逐路徑歧異率 D(p)。註：PBSB 為固定視界（fixed-horizon）決策規則，非 anytime-valid。",
         pre_kicker: "互動式直覺展示",
         pre_title: "三組預校準方案與早停區域示意（α = 0.05, B_max = 999）",
         pre_desc: "點選下方不同預設方案，即時查看精確 Pólya 甕操作特性與雙側早停邊界如何兼顧速度與決策一致性。",
@@ -1126,7 +1126,7 @@ res = <span class="fn">ml_permutation_test</span>(
         btn_copy: "複製",
         footer_text: "PBSB 公開專案介紹頁（<code>Banstie/pbsb-overview</code>）· 完整程式碼與引用資訊將於論文發表後公開於 <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a>。",
         svg_fut: "無效區域（提早接受 H₀）",
-        svg_cont: "繼續抽樣區",
+        svg_cont: "繼續抽樣",
         svg_eff: "有效區域（提早拒絕 H₀）",
         svg_xaxis: "已完成置換次數 (b)",
         svg_yaxis: "累積超越次數 (R_b)",
@@ -1135,62 +1135,79 @@ res = <span class="fn">ml_permutation_test</span>(
     };
 
     const PRESETS = {
-      fast: {
-        aeff: "0.1328",
-        fut: "0.10, 1",
-        size: "0.04999",
-        eh0: "18.2",
-        estr: "41",
-        disc: "0.251",
-        // Schematic curve coordinates on 540x310 viewBox (x: 54..514 for b=0..999, y: 256..20 for R=0..80)
-        futLine: "M 58 250 Q 150 202 284 156 T 514 82",
-        futArea: "M 58 250 Q 150 202 284 156 T 514 82 L 514 20 L 54 20 L 54 250 Z",
-        effLine: "M 74 256 Q 190 232 340 184 T 514 134",
-        effArea: "M 74 256 Q 190 232 340 184 T 514 134 L 514 256 Z",
-        sigPath: "M 54 256 L 74 256",
-        sigDot: [74, 256],
-        nullPath: "M 54 256 L 60 242 L 66 232",
-        nullDot: [66, 232],
-        note_en: "PBSB-fast: Fastest early stopping (18.2 null perms, 41 strong-signal perms), ideal for rapid screening of many candidate models or feature subsets.",
-        note_zh: "PBSB-fast：最快早停（H₀ 平均僅 18.2 次、強訊號 41 次），適合多模型或大量特徵子集的快速初篩。"
-      },
-      balanced: {
-        aeff: "0.0994",
-        fut: "0.10, 2",
-        size: "0.04993",
-        eh0: "23.0",
-        estr: "47",
-        disc: "0.203",
-        futLine: "M 62 246 Q 160 198 284 152 T 514 80",
-        futArea: "M 62 246 Q 160 198 284 152 T 514 80 L 514 20 L 54 20 L 54 246 Z",
-        effLine: "M 82 256 Q 200 234 345 188 T 514 138",
-        effArea: "M 82 256 Q 200 234 345 188 T 514 138 L 514 256 Z",
-        sigPath: "M 54 256 L 82 256",
-        sigDot: [82, 256],
-        nullPath: "M 54 256 L 62 238 L 70 226",
-        nullDot: [70, 226],
-        note_en: "PBSB-balanced (Default): Recommended default — 91–97% permutation savings, 7–22× wall-clock speed-up, and mean power loss within 0.007.",
-        note_zh: "PBSB-balanced（預設推薦）：兼顧速度與一致性，節省 91–97% 置換次數、實測加速 7–22×，且平均檢定力損失在 0.007 以內。"
-      },
-      conservative: {
-        aeff: "0.0312",
-        fut: "0.02, 1",
-        size: "0.04999",
-        eh0: "44.5",
-        estr: "71",
-        disc: "0.051",
-        futLine: "M 70 234 Q 175 184 295 138 T 514 62",
-        futArea: "M 70 234 Q 175 184 295 138 T 514 62 L 514 20 L 54 20 L 54 234 Z",
-        effLine: "M 104 256 Q 228 238 368 196 T 514 147",
-        effArea: "M 104 256 Q 228 238 368 196 T 514 147 L 514 256 Z",
-        sigPath: "M 54 256 L 104 256",
-        sigDot: [104, 256],
-        nullPath: "M 54 256 L 66 232 L 78 214",
-        nullDot: [78, 214],
-        note_en: "PBSB-conservative: Tightest Fixed-B agreement among aggressive dual-boundary rules (D(0.05) = 0.051, D(0.03) = 0.014; 20/20 on borderline ILPD) while still 5–15× faster.",
-        note_zh: "PBSB-conservative：極貼近 Fixed-B 判決（D(0.05) 僅 0.051、臨界 ILPD 達 20/20 一致），同時仍保有 5–15× 實測加速。"
-      }
-    };
+  "fast": {
+    "aeff": "0.1328",
+    "fut": "0.10, 1",
+    "size": "0.05000 (<0.05)",
+    "eh0": "18.2",
+    "estr": "41",
+    "disc": "0.251",
+    "futLine": "M 54.5 253.1 L 55.4 253.1 L 55.4 250.1 L 59.1 250.1 L 59.1 247.2 L 64.6 247.2 L 64.6 244.2 L 70.6 244.2 L 70.6 241.2 L 77.0 241.2 L 77.0 238.3 L 83.5 238.3 L 83.5 235.3 L 90.4 235.3 L 90.4 232.4 L 97.7 232.4 L 97.7 229.4 L 104.7 229.4 L 104.7 226.5 L 112.0 226.5 L 112.0 223.6 L 119.4 223.6 L 119.4 220.6 L 127.2 220.6 L 127.2 217.7 L 134.6 217.7 L 134.6 214.7 L 142.4 214.7 L 142.4 211.8 L 149.8 211.8 L 149.8 208.8 L 157.6 208.8 L 157.6 205.8 L 165.4 205.8 L 165.4 202.9 L 173.3 202.9 L 173.3 199.9 L 181.1 199.9 L 181.1 197.0 L 188.9 197.0 L 188.9 194.1 L 197.2 194.1 L 197.2 191.1 L 205.0 191.1 L 205.0 188.2 L 212.9 188.2 L 212.9 185.2 L 221.1 185.2 L 221.1 182.2 L 229.0 182.2 L 229.0 179.3 L 237.3 179.3 L 237.3 176.3 L 245.1 176.3 L 245.1 173.4 L 253.4 173.4 L 253.4 170.4 L 261.2 170.4 L 261.2 167.5 L 269.5 167.5 L 269.5 164.6 L 277.8 164.6 L 277.8 161.6 L 286.1 161.6 L 286.1 158.7 L 293.9 158.7 L 293.9 155.7 L 302.2 155.7 L 302.2 152.8 L 310.5 152.8 L 310.5 149.8 L 318.8 149.8 L 318.8 146.8 L 327.1 146.8 L 327.1 143.9 L 335.3 143.9 L 335.3 140.9 L 343.6 140.9 L 343.6 138.0 L 351.9 138.0 L 351.9 135.1 L 360.2 135.1 L 360.2 132.1 L 368.5 132.1 L 368.5 129.2 L 376.8 129.2 L 376.8 126.2 L 385.1 126.2 L 385.1 123.2 L 393.4 123.2 L 393.4 120.3 L 401.6 120.3 L 401.6 117.3 L 409.9 117.3 L 409.9 114.4 L 418.7 114.4 L 418.7 111.4 L 427.0 111.4 L 427.0 108.5 L 435.3 108.5 L 435.3 105.6 L 443.5 105.6 L 443.5 102.6 L 452.3 102.6 L 452.3 99.7 L 460.6 99.7 L 460.6 96.7 L 468.9 96.7 L 468.9 93.8 L 477.2 93.8 L 477.2 90.8 L 485.9 90.8 L 485.9 87.8 L 494.2 87.8 L 494.2 84.9 L 502.5 84.9 L 502.5 81.9 L 511.2 81.9 L 511.2 79.0 L 514.0 79.0",
+    "futArea": "M 54.5 253.1 L 55.4 253.1 L 55.4 250.1 L 59.1 250.1 L 59.1 247.2 L 64.6 247.2 L 64.6 244.2 L 70.6 244.2 L 70.6 241.2 L 77.0 241.2 L 77.0 238.3 L 83.5 238.3 L 83.5 235.3 L 90.4 235.3 L 90.4 232.4 L 97.7 232.4 L 97.7 229.4 L 104.7 229.4 L 104.7 226.5 L 112.0 226.5 L 112.0 223.6 L 119.4 223.6 L 119.4 220.6 L 127.2 220.6 L 127.2 217.7 L 134.6 217.7 L 134.6 214.7 L 142.4 214.7 L 142.4 211.8 L 149.8 211.8 L 149.8 208.8 L 157.6 208.8 L 157.6 205.8 L 165.4 205.8 L 165.4 202.9 L 173.3 202.9 L 173.3 199.9 L 181.1 199.9 L 181.1 197.0 L 188.9 197.0 L 188.9 194.1 L 197.2 194.1 L 197.2 191.1 L 205.0 191.1 L 205.0 188.2 L 212.9 188.2 L 212.9 185.2 L 221.1 185.2 L 221.1 182.2 L 229.0 182.2 L 229.0 179.3 L 237.3 179.3 L 237.3 176.3 L 245.1 176.3 L 245.1 173.4 L 253.4 173.4 L 253.4 170.4 L 261.2 170.4 L 261.2 167.5 L 269.5 167.5 L 269.5 164.6 L 277.8 164.6 L 277.8 161.6 L 286.1 161.6 L 286.1 158.7 L 293.9 158.7 L 293.9 155.7 L 302.2 155.7 L 302.2 152.8 L 310.5 152.8 L 310.5 149.8 L 318.8 149.8 L 318.8 146.8 L 327.1 146.8 L 327.1 143.9 L 335.3 143.9 L 335.3 140.9 L 343.6 140.9 L 343.6 138.0 L 351.9 138.0 L 351.9 135.1 L 360.2 135.1 L 360.2 132.1 L 368.5 132.1 L 368.5 129.2 L 376.8 129.2 L 376.8 126.2 L 385.1 126.2 L 385.1 123.2 L 393.4 123.2 L 393.4 120.3 L 401.6 120.3 L 401.6 117.3 L 409.9 117.3 L 409.9 114.4 L 418.7 114.4 L 418.7 111.4 L 427.0 111.4 L 427.0 108.5 L 435.3 108.5 L 435.3 105.6 L 443.5 105.6 L 443.5 102.6 L 452.3 102.6 L 452.3 99.7 L 460.6 99.7 L 460.6 96.7 L 468.9 96.7 L 468.9 93.8 L 477.2 93.8 L 477.2 90.8 L 485.9 90.8 L 485.9 87.8 L 494.2 87.8 L 494.2 84.9 L 502.5 84.9 L 502.5 81.9 L 511.2 81.9 L 511.2 79.0 L 514.0 79.0 L 514.0 20 L 54.5 20 Z",
+    "effLine": "M 72.4 256.0 L 86.2 256.0 L 86.2 253.1 L 98.7 253.1 L 98.7 250.1 L 110.6 250.1 L 110.6 247.2 L 122.6 247.2 L 122.6 244.2 L 133.7 244.2 L 133.7 241.2 L 145.2 241.2 L 145.2 238.3 L 156.2 238.3 L 156.2 235.3 L 167.3 235.3 L 167.3 232.4 L 177.9 232.4 L 177.9 229.4 L 188.5 229.4 L 188.5 226.5 L 199.5 226.5 L 199.5 223.6 L 210.1 223.6 L 210.1 220.6 L 220.7 220.6 L 220.7 217.7 L 231.3 217.7 L 231.3 214.7 L 241.4 214.7 L 241.4 211.8 L 252.0 211.8 L 252.0 208.8 L 262.6 208.8 L 262.6 205.8 L 272.7 205.8 L 272.7 202.9 L 283.3 202.9 L 283.3 199.9 L 293.4 199.9 L 293.4 197.0 L 304.0 197.0 L 304.0 194.1 L 314.2 194.1 L 314.2 191.1 L 324.3 191.1 L 324.3 188.2 L 334.4 188.2 L 334.4 185.2 L 345.0 185.2 L 345.0 182.2 L 355.1 182.2 L 355.1 179.3 L 365.3 179.3 L 365.3 176.3 L 375.4 176.3 L 375.4 173.4 L 385.5 173.4 L 385.5 170.4 L 395.7 170.4 L 395.7 167.5 L 405.8 167.5 L 405.8 164.6 L 415.9 164.6 L 415.9 161.6 L 425.6 161.6 L 425.6 158.7 L 435.7 158.7 L 435.7 155.7 L 445.9 155.7 L 445.9 152.8 L 456.0 152.8 L 456.0 149.8 L 466.1 149.8 L 466.1 146.8 L 476.2 146.8 L 476.2 143.9 L 485.9 143.9 L 485.9 140.9 L 496.0 140.9 L 496.0 138.0 L 506.2 138.0 L 506.2 135.1 L 514.0 135.1",
+    "effArea": "M 72.4 256.0 L 86.2 256.0 L 86.2 253.1 L 98.7 253.1 L 98.7 250.1 L 110.6 250.1 L 110.6 247.2 L 122.6 247.2 L 122.6 244.2 L 133.7 244.2 L 133.7 241.2 L 145.2 241.2 L 145.2 238.3 L 156.2 238.3 L 156.2 235.3 L 167.3 235.3 L 167.3 232.4 L 177.9 232.4 L 177.9 229.4 L 188.5 229.4 L 188.5 226.5 L 199.5 226.5 L 199.5 223.6 L 210.1 223.6 L 210.1 220.6 L 220.7 220.6 L 220.7 217.7 L 231.3 217.7 L 231.3 214.7 L 241.4 214.7 L 241.4 211.8 L 252.0 211.8 L 252.0 208.8 L 262.6 208.8 L 262.6 205.8 L 272.7 205.8 L 272.7 202.9 L 283.3 202.9 L 283.3 199.9 L 293.4 199.9 L 293.4 197.0 L 304.0 197.0 L 304.0 194.1 L 314.2 194.1 L 314.2 191.1 L 324.3 191.1 L 324.3 188.2 L 334.4 188.2 L 334.4 185.2 L 345.0 185.2 L 345.0 182.2 L 355.1 182.2 L 355.1 179.3 L 365.3 179.3 L 365.3 176.3 L 375.4 176.3 L 375.4 173.4 L 385.5 173.4 L 385.5 170.4 L 395.7 170.4 L 395.7 167.5 L 405.8 167.5 L 405.8 164.6 L 415.9 164.6 L 415.9 161.6 L 425.6 161.6 L 425.6 158.7 L 435.7 158.7 L 435.7 155.7 L 445.9 155.7 L 445.9 152.8 L 456.0 152.8 L 456.0 149.8 L 466.1 149.8 L 466.1 146.8 L 476.2 146.8 L 476.2 143.9 L 485.9 143.9 L 485.9 140.9 L 496.0 140.9 L 496.0 138.0 L 506.2 138.0 L 506.2 135.1 L 514.0 135.1 L 514.0 256 L 72.4 256 Z",
+    "sigPath": "M 54 256 L 72.4 256",
+    "sigDot": [
+      72.4,
+      256
+    ],
+    "nullPath": "M 54 256 L 58.6 251.6 L 63.2 247.2",
+    "nullDot": [
+      63.2,
+      247.2
+    ],
+    "note_en": "PBSB-fast (b_min = 40, exact size 0.049999): Fastest early stopping (18.2 null perms, 41 strong-signal perms), ideal for rapid screening of many candidate models. Curves show exact binomial quantiles (Eqs. 1–2).",
+    "note_zh": "PBSB-fast（b_min = 40，精確誤差 0.049999）：最快早停（H₀ 平均僅 18.2 次、強訊號 41 次），適合多模型快速初篩。圖中曲線為論文公式 (1)–(2) 算出的精確二項分位數邊界。"
+  },
+  "balanced": {
+    "aeff": "0.0994",
+    "fut": "0.10, 2",
+    "size": "0.04993",
+    "eh0": "23.0",
+    "estr": "47",
+    "disc": "0.203",
+    "futLine": "M 54.5 250.1 L 59.1 250.1 L 59.1 247.2 L 64.6 247.2 L 64.6 244.2 L 70.6 244.2 L 70.6 241.2 L 77.0 241.2 L 77.0 238.3 L 83.5 238.3 L 83.5 235.3 L 90.4 235.3 L 90.4 232.4 L 97.7 232.4 L 97.7 229.4 L 104.7 229.4 L 104.7 226.5 L 112.0 226.5 L 112.0 223.6 L 119.4 223.6 L 119.4 220.6 L 127.2 220.6 L 127.2 217.7 L 134.6 217.7 L 134.6 214.7 L 142.4 214.7 L 142.4 211.8 L 149.8 211.8 L 149.8 208.8 L 157.6 208.8 L 157.6 205.8 L 165.4 205.8 L 165.4 202.9 L 173.3 202.9 L 173.3 199.9 L 181.1 199.9 L 181.1 197.0 L 188.9 197.0 L 188.9 194.1 L 197.2 194.1 L 197.2 191.1 L 205.0 191.1 L 205.0 188.2 L 212.9 188.2 L 212.9 185.2 L 221.1 185.2 L 221.1 182.2 L 229.0 182.2 L 229.0 179.3 L 237.3 179.3 L 237.3 176.3 L 245.1 176.3 L 245.1 173.4 L 253.4 173.4 L 253.4 170.4 L 261.2 170.4 L 261.2 167.5 L 269.5 167.5 L 269.5 164.6 L 277.8 164.6 L 277.8 161.6 L 286.1 161.6 L 286.1 158.7 L 293.9 158.7 L 293.9 155.7 L 302.2 155.7 L 302.2 152.8 L 310.5 152.8 L 310.5 149.8 L 318.8 149.8 L 318.8 146.8 L 327.1 146.8 L 327.1 143.9 L 335.3 143.9 L 335.3 140.9 L 343.6 140.9 L 343.6 138.0 L 351.9 138.0 L 351.9 135.1 L 360.2 135.1 L 360.2 132.1 L 368.5 132.1 L 368.5 129.2 L 376.8 129.2 L 376.8 126.2 L 385.1 126.2 L 385.1 123.2 L 393.4 123.2 L 393.4 120.3 L 401.6 120.3 L 401.6 117.3 L 409.9 117.3 L 409.9 114.4 L 418.7 114.4 L 418.7 111.4 L 427.0 111.4 L 427.0 108.5 L 435.3 108.5 L 435.3 105.6 L 443.5 105.6 L 443.5 102.6 L 452.3 102.6 L 452.3 99.7 L 460.6 99.7 L 460.6 96.7 L 468.9 96.7 L 468.9 93.8 L 477.2 93.8 L 477.2 90.8 L 485.9 90.8 L 485.9 87.8 L 494.2 87.8 L 494.2 84.9 L 502.5 84.9 L 502.5 81.9 L 511.2 81.9 L 511.2 79.0 L 514.0 79.0",
+    "futArea": "M 54.5 250.1 L 59.1 250.1 L 59.1 247.2 L 64.6 247.2 L 64.6 244.2 L 70.6 244.2 L 70.6 241.2 L 77.0 241.2 L 77.0 238.3 L 83.5 238.3 L 83.5 235.3 L 90.4 235.3 L 90.4 232.4 L 97.7 232.4 L 97.7 229.4 L 104.7 229.4 L 104.7 226.5 L 112.0 226.5 L 112.0 223.6 L 119.4 223.6 L 119.4 220.6 L 127.2 220.6 L 127.2 217.7 L 134.6 217.7 L 134.6 214.7 L 142.4 214.7 L 142.4 211.8 L 149.8 211.8 L 149.8 208.8 L 157.6 208.8 L 157.6 205.8 L 165.4 205.8 L 165.4 202.9 L 173.3 202.9 L 173.3 199.9 L 181.1 199.9 L 181.1 197.0 L 188.9 197.0 L 188.9 194.1 L 197.2 194.1 L 197.2 191.1 L 205.0 191.1 L 205.0 188.2 L 212.9 188.2 L 212.9 185.2 L 221.1 185.2 L 221.1 182.2 L 229.0 182.2 L 229.0 179.3 L 237.3 179.3 L 237.3 176.3 L 245.1 176.3 L 245.1 173.4 L 253.4 173.4 L 253.4 170.4 L 261.2 170.4 L 261.2 167.5 L 269.5 167.5 L 269.5 164.6 L 277.8 164.6 L 277.8 161.6 L 286.1 161.6 L 286.1 158.7 L 293.9 158.7 L 293.9 155.7 L 302.2 155.7 L 302.2 152.8 L 310.5 152.8 L 310.5 149.8 L 318.8 149.8 L 318.8 146.8 L 327.1 146.8 L 327.1 143.9 L 335.3 143.9 L 335.3 140.9 L 343.6 140.9 L 343.6 138.0 L 351.9 138.0 L 351.9 135.1 L 360.2 135.1 L 360.2 132.1 L 368.5 132.1 L 368.5 129.2 L 376.8 129.2 L 376.8 126.2 L 385.1 126.2 L 385.1 123.2 L 393.4 123.2 L 393.4 120.3 L 401.6 120.3 L 401.6 117.3 L 409.9 117.3 L 409.9 114.4 L 418.7 114.4 L 418.7 111.4 L 427.0 111.4 L 427.0 108.5 L 435.3 108.5 L 435.3 105.6 L 443.5 105.6 L 443.5 102.6 L 452.3 102.6 L 452.3 99.7 L 460.6 99.7 L 460.6 96.7 L 468.9 96.7 L 468.9 93.8 L 477.2 93.8 L 477.2 90.8 L 485.9 90.8 L 485.9 87.8 L 494.2 87.8 L 494.2 84.9 L 502.5 84.9 L 502.5 81.9 L 511.2 81.9 L 511.2 79.0 L 514.0 79.0 L 514.0 20 L 54.5 20 Z",
+    "effLine": "M 75.2 256.0 L 89.5 256.0 L 89.5 253.1 L 102.3 253.1 L 102.3 250.1 L 114.8 250.1 L 114.8 247.2 L 127.2 247.2 L 127.2 244.2 L 138.7 244.2 L 138.7 241.2 L 150.2 241.2 L 150.2 238.3 L 161.7 238.3 L 161.7 235.3 L 172.8 235.3 L 172.8 232.4 L 183.8 232.4 L 183.8 229.4 L 194.9 229.4 L 194.9 226.5 L 206.0 226.5 L 206.0 223.6 L 216.5 223.6 L 216.5 220.6 L 227.6 220.6 L 227.6 217.7 L 238.2 217.7 L 238.2 214.7 L 248.8 214.7 L 248.8 211.8 L 259.8 211.8 L 259.8 208.8 L 270.4 208.8 L 270.4 205.8 L 281.0 205.8 L 281.0 202.9 L 291.1 202.9 L 291.1 199.9 L 301.7 199.9 L 301.7 197.0 L 312.3 197.0 L 312.3 194.1 L 322.9 194.1 L 322.9 191.1 L 333.0 191.1 L 333.0 188.2 L 343.6 188.2 L 343.6 185.2 L 353.8 185.2 L 353.8 182.2 L 364.4 182.2 L 364.4 179.3 L 374.5 179.3 L 374.5 176.3 L 384.6 176.3 L 384.6 173.4 L 395.2 173.4 L 395.2 170.4 L 405.3 170.4 L 405.3 167.5 L 415.5 167.5 L 415.5 164.6 L 425.6 164.6 L 425.6 161.6 L 436.2 161.6 L 436.2 158.7 L 446.3 158.7 L 446.3 155.7 L 456.4 155.7 L 456.4 152.8 L 466.6 152.8 L 466.6 149.8 L 476.7 149.8 L 476.7 146.8 L 486.8 146.8 L 486.8 143.9 L 497.0 143.9 L 497.0 140.9 L 507.1 140.9 L 507.1 138.0 L 514.0 138.0",
+    "effArea": "M 75.2 256.0 L 89.5 256.0 L 89.5 253.1 L 102.3 253.1 L 102.3 250.1 L 114.8 250.1 L 114.8 247.2 L 127.2 247.2 L 127.2 244.2 L 138.7 244.2 L 138.7 241.2 L 150.2 241.2 L 150.2 238.3 L 161.7 238.3 L 161.7 235.3 L 172.8 235.3 L 172.8 232.4 L 183.8 232.4 L 183.8 229.4 L 194.9 229.4 L 194.9 226.5 L 206.0 226.5 L 206.0 223.6 L 216.5 223.6 L 216.5 220.6 L 227.6 220.6 L 227.6 217.7 L 238.2 217.7 L 238.2 214.7 L 248.8 214.7 L 248.8 211.8 L 259.8 211.8 L 259.8 208.8 L 270.4 208.8 L 270.4 205.8 L 281.0 205.8 L 281.0 202.9 L 291.1 202.9 L 291.1 199.9 L 301.7 199.9 L 301.7 197.0 L 312.3 197.0 L 312.3 194.1 L 322.9 194.1 L 322.9 191.1 L 333.0 191.1 L 333.0 188.2 L 343.6 188.2 L 343.6 185.2 L 353.8 185.2 L 353.8 182.2 L 364.4 182.2 L 364.4 179.3 L 374.5 179.3 L 374.5 176.3 L 384.6 176.3 L 384.6 173.4 L 395.2 173.4 L 395.2 170.4 L 405.3 170.4 L 405.3 167.5 L 415.5 167.5 L 415.5 164.6 L 425.6 164.6 L 425.6 161.6 L 436.2 161.6 L 436.2 158.7 L 446.3 158.7 L 446.3 155.7 L 456.4 155.7 L 456.4 152.8 L 466.6 152.8 L 466.6 149.8 L 476.7 149.8 L 476.7 146.8 L 486.8 146.8 L 486.8 143.9 L 497.0 143.9 L 497.0 140.9 L 507.1 140.9 L 507.1 138.0 L 514.0 138.0 L 514.0 256 L 75.2 256 Z",
+    "sigPath": "M 54 256 L 75.2 256",
+    "sigDot": [
+      75.2,
+      256
+    ],
+    "nullPath": "M 54 256 L 58.6 251.6 L 63.2 247.2",
+    "nullDot": [
+      63.2,
+      247.2
+    ],
+    "note_en": "PBSB-balanced (Default, b_min = 46, exact size 0.049932): Recommended default — 91–97% permutation savings (H₁; 97.8% null A), 7.4–21.6× wall-clock speed-up, mean power loss ≤ 0.007. Curves show exact binomial quantiles.",
+    "note_zh": "PBSB-balanced（預設推薦，b_min = 46，精確誤差 0.049932）：H₁ 節省 91–97%（H₀ 情境 A 達 97.8%）、實測加速 7.4–21.6×、平均檢定力損失 ≤ 0.007。圖中曲線為精確二項分位數邊界。"
+  },
+  "conservative": {
+    "aeff": "0.0312",
+    "fut": "0.02, 1",
+    "size": "0.05000 (<0.05)",
+    "eh0": "44.5",
+    "estr": "71",
+    "disc": "0.051",
+    "futLine": "M 54.9 250.1 L 56.3 250.1 L 56.3 247.2 L 60.0 247.2 L 60.0 244.2 L 64.1 244.2 L 64.1 241.2 L 68.7 241.2 L 68.7 238.3 L 74.3 238.3 L 74.3 235.3 L 79.8 235.3 L 79.8 232.4 L 85.8 232.4 L 85.8 229.4 L 91.8 229.4 L 91.8 226.5 L 97.7 226.5 L 97.7 223.6 L 104.2 223.6 L 104.2 220.6 L 110.6 220.6 L 110.6 217.7 L 117.1 217.7 L 117.1 214.7 L 124.0 214.7 L 124.0 211.8 L 130.9 211.8 L 130.9 208.8 L 137.3 208.8 L 137.3 205.8 L 144.3 205.8 L 144.3 202.9 L 151.6 202.9 L 151.6 199.9 L 158.5 199.9 L 158.5 197.0 L 165.4 197.0 L 165.4 194.1 L 172.8 194.1 L 172.8 191.1 L 180.2 191.1 L 180.2 188.2 L 187.1 188.2 L 187.1 185.2 L 194.4 185.2 L 194.4 182.2 L 201.8 182.2 L 201.8 179.3 L 209.2 179.3 L 209.2 176.3 L 216.5 176.3 L 216.5 173.4 L 224.4 173.4 L 224.4 170.4 L 231.7 170.4 L 231.7 167.5 L 239.1 167.5 L 239.1 164.6 L 246.9 164.6 L 246.9 161.6 L 254.3 161.6 L 254.3 158.7 L 261.7 158.7 L 261.7 155.7 L 269.5 155.7 L 269.5 152.8 L 277.3 152.8 L 277.3 149.8 L 284.7 149.8 L 284.7 146.8 L 292.5 146.8 L 292.5 143.9 L 300.3 143.9 L 300.3 140.9 L 307.7 140.9 L 307.7 138.0 L 315.5 138.0 L 315.5 135.1 L 323.4 135.1 L 323.4 132.1 L 331.2 132.1 L 331.2 129.2 L 339.0 129.2 L 339.0 126.2 L 346.9 126.2 L 346.9 123.2 L 354.7 123.2 L 354.7 120.3 L 362.5 120.3 L 362.5 117.3 L 370.3 117.3 L 370.3 114.4 L 378.2 114.4 L 378.2 111.4 L 386.0 111.4 L 386.0 108.5 L 393.8 108.5 L 393.8 105.6 L 401.6 105.6 L 401.6 102.6 L 409.9 102.6 L 409.9 99.7 L 417.8 99.7 L 417.8 96.7 L 425.6 96.7 L 425.6 93.8 L 433.4 93.8 L 433.4 90.8 L 441.7 90.8 L 441.7 87.8 L 449.5 87.8 L 449.5 84.9 L 457.4 84.9 L 457.4 81.9 L 465.7 81.9 L 465.7 79.0 L 473.5 79.0 L 473.5 76.1 L 481.8 76.1 L 481.8 73.1 L 489.6 73.1 L 489.6 70.2 L 497.9 70.2 L 497.9 67.2 L 505.7 67.2 L 505.7 64.2 L 514.0 64.2 L 514.0 61.3 L 514.0 61.3",
+    "futArea": "M 54.9 250.1 L 56.3 250.1 L 56.3 247.2 L 60.0 247.2 L 60.0 244.2 L 64.1 244.2 L 64.1 241.2 L 68.7 241.2 L 68.7 238.3 L 74.3 238.3 L 74.3 235.3 L 79.8 235.3 L 79.8 232.4 L 85.8 232.4 L 85.8 229.4 L 91.8 229.4 L 91.8 226.5 L 97.7 226.5 L 97.7 223.6 L 104.2 223.6 L 104.2 220.6 L 110.6 220.6 L 110.6 217.7 L 117.1 217.7 L 117.1 214.7 L 124.0 214.7 L 124.0 211.8 L 130.9 211.8 L 130.9 208.8 L 137.3 208.8 L 137.3 205.8 L 144.3 205.8 L 144.3 202.9 L 151.6 202.9 L 151.6 199.9 L 158.5 199.9 L 158.5 197.0 L 165.4 197.0 L 165.4 194.1 L 172.8 194.1 L 172.8 191.1 L 180.2 191.1 L 180.2 188.2 L 187.1 188.2 L 187.1 185.2 L 194.4 185.2 L 194.4 182.2 L 201.8 182.2 L 201.8 179.3 L 209.2 179.3 L 209.2 176.3 L 216.5 176.3 L 216.5 173.4 L 224.4 173.4 L 224.4 170.4 L 231.7 170.4 L 231.7 167.5 L 239.1 167.5 L 239.1 164.6 L 246.9 164.6 L 246.9 161.6 L 254.3 161.6 L 254.3 158.7 L 261.7 158.7 L 261.7 155.7 L 269.5 155.7 L 269.5 152.8 L 277.3 152.8 L 277.3 149.8 L 284.7 149.8 L 284.7 146.8 L 292.5 146.8 L 292.5 143.9 L 300.3 143.9 L 300.3 140.9 L 307.7 140.9 L 307.7 138.0 L 315.5 138.0 L 315.5 135.1 L 323.4 135.1 L 323.4 132.1 L 331.2 132.1 L 331.2 129.2 L 339.0 129.2 L 339.0 126.2 L 346.9 126.2 L 346.9 123.2 L 354.7 123.2 L 354.7 120.3 L 362.5 120.3 L 362.5 117.3 L 370.3 117.3 L 370.3 114.4 L 378.2 114.4 L 378.2 111.4 L 386.0 111.4 L 386.0 108.5 L 393.8 108.5 L 393.8 105.6 L 401.6 105.6 L 401.6 102.6 L 409.9 102.6 L 409.9 99.7 L 417.8 99.7 L 417.8 96.7 L 425.6 96.7 L 425.6 93.8 L 433.4 93.8 L 433.4 90.8 L 441.7 90.8 L 441.7 87.8 L 449.5 87.8 L 449.5 84.9 L 457.4 84.9 L 457.4 81.9 L 465.7 81.9 L 465.7 79.0 L 473.5 79.0 L 473.5 76.1 L 481.8 76.1 L 481.8 73.1 L 489.6 73.1 L 489.6 70.2 L 497.9 70.2 L 497.9 67.2 L 505.7 67.2 L 505.7 64.2 L 514.0 64.2 L 514.0 61.3 L 514.0 61.3 L 514.0 20 L 54.9 20 Z",
+    "effLine": "M 85.3 256.0 L 102.3 256.0 L 102.3 253.1 L 117.1 253.1 L 117.1 250.1 L 130.9 250.1 L 130.9 247.2 L 144.3 247.2 L 144.3 244.2 L 156.7 244.2 L 156.7 241.2 L 169.6 241.2 L 169.6 238.3 L 181.5 238.3 L 181.5 235.3 L 194.0 235.3 L 194.0 232.4 L 206.0 232.4 L 206.0 229.4 L 217.5 229.4 L 217.5 226.5 L 229.4 226.5 L 229.4 223.6 L 240.9 223.6 L 240.9 220.6 L 252.5 220.6 L 252.5 217.7 L 264.0 217.7 L 264.0 214.7 L 275.0 214.7 L 275.0 211.8 L 286.5 211.8 L 286.5 208.8 L 297.6 208.8 L 297.6 205.8 L 309.1 205.8 L 309.1 202.9 L 320.1 202.9 L 320.1 199.9 L 331.2 199.9 L 331.2 197.0 L 342.2 197.0 L 342.2 194.1 L 352.8 194.1 L 352.8 191.1 L 363.9 191.1 L 363.9 188.2 L 374.9 188.2 L 374.9 185.2 L 386.0 185.2 L 386.0 182.2 L 396.6 182.2 L 396.6 179.3 L 407.6 179.3 L 407.6 176.3 L 418.2 176.3 L 418.2 173.4 L 428.8 173.4 L 428.8 170.4 L 439.9 170.4 L 439.9 167.5 L 450.5 167.5 L 450.5 164.6 L 461.0 164.6 L 461.0 161.6 L 471.6 161.6 L 471.6 158.7 L 482.2 158.7 L 482.2 155.7 L 492.8 155.7 L 492.8 152.8 L 503.4 152.8 L 503.4 149.8 L 514.0 149.8 L 514.0 146.8 L 514.0 146.8",
+    "effArea": "M 85.3 256.0 L 102.3 256.0 L 102.3 253.1 L 117.1 253.1 L 117.1 250.1 L 130.9 250.1 L 130.9 247.2 L 144.3 247.2 L 144.3 244.2 L 156.7 244.2 L 156.7 241.2 L 169.6 241.2 L 169.6 238.3 L 181.5 238.3 L 181.5 235.3 L 194.0 235.3 L 194.0 232.4 L 206.0 232.4 L 206.0 229.4 L 217.5 229.4 L 217.5 226.5 L 229.4 226.5 L 229.4 223.6 L 240.9 223.6 L 240.9 220.6 L 252.5 220.6 L 252.5 217.7 L 264.0 217.7 L 264.0 214.7 L 275.0 214.7 L 275.0 211.8 L 286.5 211.8 L 286.5 208.8 L 297.6 208.8 L 297.6 205.8 L 309.1 205.8 L 309.1 202.9 L 320.1 202.9 L 320.1 199.9 L 331.2 199.9 L 331.2 197.0 L 342.2 197.0 L 342.2 194.1 L 352.8 194.1 L 352.8 191.1 L 363.9 191.1 L 363.9 188.2 L 374.9 188.2 L 374.9 185.2 L 386.0 185.2 L 386.0 182.2 L 396.6 182.2 L 396.6 179.3 L 407.6 179.3 L 407.6 176.3 L 418.2 176.3 L 418.2 173.4 L 428.8 173.4 L 428.8 170.4 L 439.9 170.4 L 439.9 167.5 L 450.5 167.5 L 450.5 164.6 L 461.0 164.6 L 461.0 161.6 L 471.6 161.6 L 471.6 158.7 L 482.2 158.7 L 482.2 155.7 L 492.8 155.7 L 492.8 152.8 L 503.4 152.8 L 503.4 149.8 L 514.0 149.8 L 514.0 146.8 L 514.0 146.8 L 514.0 256 L 85.3 256 Z",
+    "sigPath": "M 54 256 L 85.3 256",
+    "sigDot": [
+      85.3,
+      256
+    ],
+    "nullPath": "M 54 256 L 58.6 250.1 L 63.2 244.2",
+    "nullDot": [
+      63.2,
+      244.2
+    ],
+    "note_en": "PBSB-conservative (b_min = 68, exact size 0.049998): Tightest Fixed-B agreement among aggressive dual-boundary rules (D(0.05) = 0.051, D(0.03) = 0.014; 20/20 on borderline ILPD) while still 4.9–14.5× faster. Curves show exact binomial quantiles.",
+    "note_zh": "PBSB-conservative（b_min = 68，精確誤差 0.049998）：雙邊界方法中極貼近 Fixed-B 判決（D(0.05) = 0.051、臨界 ILPD 達 20/20 一致），同時實測仍加速 4.9–14.5×。圖中曲線為精確二項分位數邊界。"
+  }
+};
 
     let currentLang = "en";
     let currentPreset = "balanced";
