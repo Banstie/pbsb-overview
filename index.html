@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBSB — Calibrated Pointwise Binomial Sequential Boundaries</title>
+  <meta name="description" content="Project overview for Calibrated Pointwise Binomial Sequential Boundaries (PBSB) for Fast Permutation Testing of Machine Learning Models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --navy: #102a43;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --max-w: 1020px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--bg-alt);
+      cursor: pointer;
+      user-select: none;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    section {
+      padding: 3.5rem 0;
+    }
+    section.alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.25rem 0 3.25rem;
+      background: radial-gradient(1200px 420px at 50% -120px, rgba(15, 118, 110, 0.08), transparent 70%);
+      text-align: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    h1.paper-title {
+      font-family: "Newsreader", "Noto Sans TC", Georgia, serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--navy);
+      max-width: 880px;
+      margin: 0 auto 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .authors {
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+    }
+    .authors sup { color: var(--teal); font-weight: 700; }
+    .affiliations {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 740px;
+      margin: 0 auto 1.75rem;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e3a5f; transform: translateY(-1px); }
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .btn-teal:hover { background: #115e59; transform: translateY(-1px); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--navy); background: var(--bg-alt); }
+    .btn-muted {
+      background: var(--bg-alt);
+      color: var(--ink-muted);
+      border-color: var(--border);
+      cursor: default;
+    }
+    .notice-banner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+    .notice-banner strong { color: var(--navy); }
+    .notice-banner a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    .notice-banner a:hover { text-decoration: underline; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.1rem;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.4;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      margin-bottom: 1.75rem;
+    }
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.3rem;
+    }
+    h2.sec-title {
+      font-family: "Newsreader", "Noto Sans TC", Georgia, serif;
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      color: var(--navy);
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+    .sec-desc {
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 780px;
+      font-size: 0.97rem;
+    }
+
+    /* Abstract Box */
+    .abstract-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 2x2 Feature Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Preset Visualizer */
+    .viz-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+    .preset-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--ink-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .preset-tab:hover { border-color: var(--teal); color: var(--navy); }
+    .preset-tab.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .viz-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .svg-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    .svg-frame svg { width: 100%; height: auto; display: block; }
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+    .mini-stat {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+    }
+    .mini-stat-k {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .mini-stat-v {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.15rem;
+    }
+    .preset-note {
+      grid-column: 1 / -1;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    /* Charts & Tables */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+    .chart-sub {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin: 0 0 0.85rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    thead th {
+      background: var(--bg-alt);
+      color: var(--navy);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.highlight-row { background: var(--teal-soft); font-weight: 600; }
+    .num { font-family: "JetBrains Mono", monospace; text-align: right; }
+    thead th.num { text-align: right; }
+
+    /* Code Block */
+    .code-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    pre {
+      margin: 0;
+      padding: 1.15rem 1.2rem;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .kw { color: #7dd3fc; }
+    .fn { color: #5eead4; }
+    .str { color: #fde68a; }
+    .cm { color: #94a3b8; }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    footer a { color: var(--teal); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid, .viz-layout, .chart-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .stat-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>PBSB</a>
+      <div class="nav-links">
+        <a href="#abstract" data-i18n="nav_overview">Overview</a>
+        <a href="#method" data-i18n="nav_method">Method</a>
+        <a href="#presets" data-i18n="nav_presets">Presets</a>
+        <a href="#benchmarks" data-i18n="nav_benchmarks">Benchmarks</a>
+        <a href="#api" data-i18n="nav_api">API Preview</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-zh" type="button" onclick="setLang('zh')">繁中</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span data-i18n="status_pill">Manuscript in Preparation · Code Releasing Upon Publication</span>
+      </div>
+      <h1 class="paper-title" data-i18n="hero_title">
+        Calibrated Pointwise Binomial Sequential Boundaries for Fast Permutation Testing of Machine Learning Models
+      </h1>
+      <div class="affiliations" data-i18n="hero_affil">
+        Pre-publication project overview — full software &amp; bibliographic details will be published upon acceptance.
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Banstie/pbsb-overview" target="_blank" rel="noopener">
+          <span data-i18n="cta_overview">GitHub Overview</span>
+        </a>
+        <span class="btn btn-muted" title="Code repository will become public upon publication">
+          🔒 <span data-i18n="cta_code_private">Code (Private · Releasing at Banstie/pbsb)</span>
+        </span>
+      </div>
+
+      <div class="notice-banner" data-i18n-html="hero_notice">
+        <strong>Pre-publication public showcase:</strong> Full Python package source code (<code>pbsb</code>), experiment scripts, curated CSV tables, and auxiliary formal verification scripts are maintained in a private repository prior to publication and will be publicly released at <a href="https://github.com/Banstie/pbsb" target="_blank" rel="noopener">github.com/Banstie/pbsb</a> once the paper is published.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">7–22×</div>
+          <div class="kpi-label" data-i18n="kpi1_l">Measured Wall-Clock Speed-Up</div>
+          <div class="kpi-sub" data-i18n="kpi1_s">Online MLP &amp; LightGBM benchmarks vs. Fixed-B (B=999)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">91–97%</div>
+          <div class="kpi-label" data-i18n="kpi2_l">Permutations Saved</div>
+          <div class="kpi-sub" data-i18n="kpi2_s">Across 105 simulation settings &amp; 4 biomedical cohorts</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">≤ 0.05</div>
+          <div class="kpi-label" data-i18n="kpi3_l">Exact Null Size Bound</div>
+          <div class="kpi-sub" data-i18n="kpi3_s">Exact Pólya-urn DP bound; exact-comparison ties only lower it</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">≤ 0.007</div>
+          <div class="kpi-label" data-i18n="kpi4_l">Mean Power Loss</div>
+          <div class="kpi-sub" data-i18n="kpi4_s">0.005 under independent features; ≥99.8% agreement away from α</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract -->
+  <section id="abstract" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="abs_kicker">Overview</div>
+        <h2 class="sec-title" data-i18n="abs_title">Summary &amp; Motivation</h2>
+      </div>
+      <div class="abstract-box" data-i18n="abs_text">
+        Permutation tests assess whether a machine learning model predicts better than chance, but each permutation requires refitting the model, making the usual 999 refits costly for neural networks or multi-model studies. We propose Pointwise Binomial Sequential Boundaries (PBSB), a truncated sequential test that stops as soon as the decision is clear. Its boundaries are closed-form binomial quantiles governed by three parameters and calibrated via a one-dimensional search, while paths reaching the full budget without crossing either boundary follow the exhaustive Fixed-B rule. Under exchangeability, the null size of any design is bounded by an exact Pólya-urn absorption probability, and ties with exact comparison can only lower it. For train/test evaluation, permuting labels separately within each part of a stratified split preserves exchangeability. Across 105 simulation settings and four biomedical data sets, the default PBSB-balanced preset kept mean power loss within 0.007 (0.005 under independent features), saved 91–97% of permutations, and ran 7–22× faster than fixed-budget testing.
+      </div>
+    </div>
+  </section>
+
+  <!-- Method & Contributions -->
+  <section id="method">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="meth_kicker">Theoretical Foundation</div>
+        <h2 class="sec-title" data-i18n="meth_title">Four Core Guarantees</h2>
+        <p class="sec-desc" data-i18n="meth_desc">
+          PBSB pairs a simple lookup table with exact finite-horizon probability calculations so practitioners can audit Type I error, expected cost, and Fixed-B discordance before fitting a single model.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-tag">Theorem 1</span>
+          <h3 data-i18n="c1_t">Exact Pólya-Urn Size Bound &amp; Tie Safety</h3>
+          <p data-i18n="c1_p">Under exchangeability, the null rejection rate of any boundary table is bounded by an exact Pólya-urn absorption probability computed in O(B_max²) time. Counting exact ties as exceedances can only lower Type I error.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Prop. 2 &amp; Cor. 2</span>
+          <h3 data-i18n="c2_t">Monotone 1D Calibration &amp; Optimality</h3>
+          <p data-i18n="c2_p">Decisions are monotone in every parameter. For fixed futility parameters (γ_fut, r_min), calibrating a_eff via 1D search hits size ≤ α while minimizing expected permutations at every true p-value within that one-parameter subfamily.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Proposition 1</span>
+          <h3 data-i18n="c3_t">Stratified Within-Split Exchangeability</h3>
+          <p data-i18n="c3_p">In standard train/test evaluation, permuting labels separately within the training split and the held-out test split preserves class counts and exact exchangeability of observed and permuted scores.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Lean 4 + SymPy</span>
+          <h3 data-i18n="c4_t">Auxiliary Formal &amp; Exact Verification</h3>
+          <p data-i18n="c4_p">Complementing the paper's proofs, 14 auxiliary discrete lemmas are machine-checked in pure Lean 4 (zero sorry, zero custom axioms) alongside SymPy Beta-integral and exact Fraction DP audits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Preset & Boundary Explorer -->
+  <section id="presets" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="pre_kicker">Interactive Intuition</div>
+        <h2 class="sec-title" data-i18n="pre_title">Calibrated Presets &amp; Stopping Regions (α = 0.05, B_max = 999)</h2>
+        <p class="sec-desc" data-i18n="pre_desc">
+          Switch between the three calibrated presets to inspect their exact Pólya-urn operating characteristics and see how PBSB stops early in both clear-signal and null regimes.
+        </p>
+      </div>
+
+      <div class="viz-panel">
+        <div class="preset-tabs" role="tablist">
+          <button class="preset-tab" type="button" data-preset="fast" onclick="selectPreset('fast')">PBSB-fast</button>
+          <button class="preset-tab active" type="button" data-preset="balanced" onclick="selectPreset('balanced')">PBSB-balanced (Default)</button>
+          <button class="preset-tab" type="button" data-preset="conservative" onclick="selectPreset('conservative')">PBSB-conservative</button>
+        </div>
+
+        <div class="viz-layout">
+          <div class="svg-frame">
+            <svg id="boundary-svg" viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PBSB sequential stopping regions schematic">
+              <defs>
+                <linearGradient id="futGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#be123c" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#be123c" stop-opacity="0.03"/>
+                </linearGradient>
+                <linearGradient id="effGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f766e" stop-opacity="0.05"/>
+                  <stop offset="100%" stop-color="#0f766e" stop-opacity="0.18"/>
+                </linearGradient>
+              </defs>
+              <!-- Plot frame -->
+              <rect x="54" y="20" width="460" height="236" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+              <!-- Gridlines -->
+              <line x1="54" y1="79" x2="514" y2="79" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="54" y1="138" x2="514" y2="138" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="54" y1="197" x2="514" y2="197" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="169" y1="20" x2="169" y2="256" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="284" y1="20" x2="284" y2="256" stroke="#f1f5f9" stroke-width="1"/>
+              <line x1="399" y1="20" x2="399" y2="256" stroke="#f1f5f9" stroke-width="1"/>
+
+              <!-- Shaded Regions (updated by JS per preset) -->
+              <path id="svg-fut-area" d="" fill="url(#futGrad)"/>
+              <path id="svg-eff-area" d="" fill="url(#effGrad)"/>
+
+              <!-- Boundary Curves -->
+              <path id="svg-fut-line" d="" fill="none" stroke="#be123c" stroke-width="2.4"/>
+              <path id="svg-eff-line" d="" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+
+              <!-- Terminal Fixed-B line -->
+              <line x1="514" y1="20" x2="514" y2="256" stroke="#102a43" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="514" cy="116" r="4" fill="#102a43"/>
+
+              <!-- Illustrative sample paths -->
+              <!-- Null path hitting futility quickly -->
+              <path id="svg-null-path" d="M 54 256 L 62 232 L 70 210 L 78 196" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle id="svg-null-dot" cx="78" cy="196" r="4.5" fill="#be123c"/>
+              <!-- Strong signal path hitting efficacy early -->
+              <path id="svg-sig-path" d="M 54 256 L 86 256" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="3 2"/>
+              <circle id="svg-sig-dot" cx="86" cy="256" r="4.5" fill="#0f766e"/>
+
+              <!-- Region Labels -->
+              <text id="lbl-fut" x="155" y="54" fill="#9f1239" font-size="11.5" font-weight="600">Futility Region (Early Non-Reject)</text>
+              <text id="lbl-cont" x="260" y="136" fill="#475569" font-size="11.5" font-weight="500">Continue Sampling</text>
+              <text id="lbl-eff" x="275" y="238" fill="#0f766e" font-size="11.5" font-weight="600">Efficacy Region (Early Reject)</text>
+              <text id="lbl-term" x="454" y="110" fill="#102a43" font-size="10.5" font-weight="600">k = 49 (Fixed-B)</text>
+
+              <!-- Axes labels -->
+              <text x="54" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">0</text>
+              <text x="169" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">250</text>
+              <text x="284" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">500</text>
+              <text x="399" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">750</text>
+              <text x="514" y="274" fill="#64748b" font-size="10.5" text-anchor="middle">999</text>
+              <text id="lbl-xaxis" x="284" y="297" fill="#334155" font-size="11.5" font-weight="600" text-anchor="middle">Permutations completed (b)</text>
+
+              <text x="46" y="259" fill="#64748b" font-size="10.5" text-anchor="end">0</text>
+              <text x="46" y="199" fill="#64748b" font-size="10.5" text-anchor="end">20</text>
+              <text x="46" y="140" fill="#64748b" font-size="10.5" text-anchor="end">40</text>
+              <text x="46" y="81" fill="#64748b" font-size="10.5" text-anchor="end">60</text>
+              <text x="46" y="25" fill="#64748b" font-size="10.5" text-anchor="end">80</text>
+              <text id="lbl-yaxis" x="16" y="138" fill="#334155" font-size="11.5" font-weight="600" text-anchor="middle" transform="rotate(-90 16 138)">Exceedances (R_b)</text>
+            </svg>
+          </div>
+
+          <div class="stat-list">
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_aeff">Calibrated a_eff</div>
+              <div class="mini-stat-v" id="val-aeff">0.0994</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_fut">Futility (γ_fut, r_min)</div>
+              <div class="mini-stat-v" id="val-fut">0.10, 2</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_size">Exact Pólya Size</div>
+              <div class="mini-stat-v" id="val-size">0.04993</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_eh0">E[τ] under H₀</div>
+              <div class="mini-stat-v" id="val-eh0">23.0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_estr">E[τ] Strong (p=0.001)</div>
+              <div class="mini-stat-v" id="val-estr">47</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-k" data-i18n="st_disc">Discordance D(0.05)</div>
+              <div class="mini-stat-v" id="val-disc">0.203</div>
+            </div>
+            <div class="preset-note" id="val-note"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="bm_kicker">Empirical Highlights</div>
+        <h2 class="sec-title" data-i18n="bm_title">Comparison Against Existing Sequential Tests &amp; Measured Speed-Up</h2>
+        <p class="sec-desc" data-i18n="bm_desc">
+          Exact Pólya-urn &amp; binomial DP operating characteristics (α = 0.05, B_max = 999) and measured online wall-clock speed-ups on real biomedical datasets.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+        <!-- Chart 1: Expected Permutations (Table 1 / Table 3) -->
+        <div class="chart-card">
+          <h3 data-i18n="ch1_t">Expected Permutations Under H₀ (Lower is Faster)</h3>
+          <p class="chart-sub" data-i18n="ch1_s">Exact DP at α = 0.05, B_max = 999 (bar width on log₁₀ scale)</p>
+          <svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Expected permutations under H0 comparison">
+            <!-- Bars: log10(val)/log10(999) * 240 px, starting at x=138 -->
+            <!-- Fixed-B: 999 -> 240 -->
+            <text x="130" y="25" font-size="11" fill="#475569" text-anchor="end">Fixed-B</text>
+            <rect x="138" y="13" width="240" height="16" rx="4" fill="#cbd5e1"/>
+            <text x="384" y="25" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">999</text>
+
+            <!-- BC1991: 199 -> log10(199)/3 * 240 = 184 -->
+            <text x="130" y="54" font-size="11" fill="#475569" text-anchor="end">BC1991</text>
+            <rect x="138" y="42" width="184" height="16" rx="4" fill="#94a3b8"/>
+            <text x="328" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">199</text>
+
+            <!-- tSPRT: 132 -> 170 -->
+            <text x="130" y="83" font-size="11" fill="#475569" text-anchor="end">tSPRT</text>
+            <rect x="138" y="71" width="170" height="16" rx="4" fill="#94a3b8"/>
+            <text x="314" y="83" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">132</text>
+
+            <!-- Gandy: 101 -> 160 -->
+            <text x="130" y="112" font-size="11" fill="#475569" text-anchor="end">Gandy (ε=0.001)</text>
+            <rect x="138" y="100" width="160" height="16" rx="4" fill="#94a3b8"/>
+            <text x="304" y="112" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">101</text>
+
+            <!-- Silva E1: 59 -> 142 -->
+            <text x="130" y="141" font-size="11" fill="#475569" text-anchor="end">Silva–Assunção E1</text>
+            <rect x="138" y="129" width="142" height="16" rx="4" fill="#64748b"/>
+            <text x="286" y="141" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">59</text>
+
+            <!-- F-R mixture: 39 -> 127 -->
+            <text x="130" y="170" font-size="11" fill="#475569" text-anchor="end">F–R mixture</text>
+            <rect x="138" y="158" width="127" height="16" rx="4" fill="#64748b"/>
+            <text x="271" y="170" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">39</text>
+
+            <!-- PBSB-conservative: 44 -> 132 -->
+            <text x="130" y="199" font-size="11" font-weight="600" fill="#102a43" text-anchor="end">PBSB-conservative</text>
+            <rect x="138" y="187" width="132" height="16" rx="4" fill="#14b8a6"/>
+            <text x="276" y="199" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">44</text>
+
+            <!-- PBSB-balanced: 23 -> 109 -->
+            <text x="130" y="228" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">PBSB-balanced ★</text>
+            <rect x="138" y="216" width="109" height="16" rx="4" fill="#0f766e"/>
+            <text x="253" y="228" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">23</text>
+          </svg>
+        </div>
+
+        <!-- Chart 2: Wall-Clock Speed-Up (Table 9 F3) -->
+        <div class="chart-card">
+          <h3 data-i18n="ch2_t">Measured Online Wall-Clock Speed-Up (Experiment F3)</h3>
+          <p class="chart-sub" data-i18n="ch2_s">PBSB-balanced (teal) vs. Gandy (gray) relative to Fixed-B (1×)</p>
+          <svg viewBox="0 0 430 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measured online wall-clock speed-up">
+            <!-- Scale: max 24x = 240px (10px per 1x), x starts at 142 -->
+            <!-- Breast MLP n=569: 21.2x vs 5.6x -->
+            <text x="134" y="28" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">Breast · MLP (569)</text>
+            <rect x="142" y="12" width="212" height="11" rx="3" fill="#0f766e"/>
+            <text x="360" y="21" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">21.2×</text>
+            <rect x="142" y="25" width="56" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="204" y="33" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">5.6×</text>
+
+            <!-- Breast LGBM n=569: 21.6x vs 5.8x -->
+            <text x="134" y="68" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">Breast · LGBM (569)</text>
+            <rect x="142" y="52" width="216" height="11" rx="3" fill="#0f766e"/>
+            <text x="364" y="61" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">21.6×</text>
+            <rect x="142" y="65" width="58" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="206" y="73" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">5.8×</text>
+
+            <!-- Breast MLP n=60: 20.9x vs 5.7x -->
+            <text x="134" y="108" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">Breast · MLP (60)</text>
+            <rect x="142" y="92" width="209" height="11" rx="3" fill="#0f766e"/>
+            <text x="357" y="101" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">20.9×</text>
+            <rect x="142" y="105" width="57" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="205" y="113" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">5.7×</text>
+
+            <!-- Breast LGBM n=60: 21.1x vs 5.3x -->
+            <text x="134" y="148" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">Breast · LGBM (60)</text>
+            <rect x="142" y="132" width="211" height="11" rx="3" fill="#0f766e"/>
+            <text x="359" y="141" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">21.1×</text>
+            <rect x="142" y="145" width="53" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="201" y="153" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">5.3×</text>
+
+            <!-- ILPD MLP n=80: 10.8x vs 2.0x -->
+            <text x="134" y="188" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">ILPD · MLP (80, ~α)</text>
+            <rect x="142" y="172" width="108" height="11" rx="3" fill="#0f766e"/>
+            <text x="256" y="181" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">10.8×</text>
+            <rect x="142" y="185" width="20" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="168" y="193" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">2.0×</text>
+
+            <!-- ILPD LGBM n=80: 7.4x vs 2.1x -->
+            <text x="134" y="228" font-size="10.8" fill="#102a43" font-weight="600" text-anchor="end">ILPD · LGBM (80, ~α)</text>
+            <rect x="142" y="212" width="74" height="11" rx="3" fill="#0f766e"/>
+            <text x="222" y="221" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0f766e">7.4×</text>
+            <rect x="142" y="225" width="21" height="8" rx="2.5" fill="#cbd5e1"/>
+            <text x="169" y="233" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748b">2.1×</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Full Summary Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_method">Method (α = 0.05, B_max = 999)</th>
+              <th class="num" data-i18n="th_size">Exact Size</th>
+              <th class="num" data-i18n="th_h0">E[τ], H₀</th>
+              <th class="num" data-i18n="th_str">E[τ], p=0.001</th>
+              <th class="num" data-i18n="th_p05">E[τ], p=0.05</th>
+              <th class="num">D(0.03)</th>
+              <th class="num">D(0.05)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Fixed-B (Exhaustive)</td><td class="num">0.0500</td><td class="num">999</td><td class="num">999</td><td class="num">999</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>BC1991</td><td class="num">0.0500</td><td class="num">199</td><td class="num">999</td><td class="num">945</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td>Gandy (ε = 0.001, truncated)</td><td class="num">0.0500</td><td class="num">101</td><td class="num">184</td><td class="num">998</td><td class="num">0</td><td class="num">&lt;0.001</td></tr>
+            <tr><td>tSPRT (adapted to B=999)</td><td class="num">0.0500</td><td class="num">132</td><td class="num">417</td><td class="num">942</td><td class="num">0</td><td class="num">&lt;0.001</td></tr>
+            <tr><td>Silva–Assunção E1 (k = 49)</td><td class="num">0.0503</td><td class="num">59</td><td class="num">100</td><td class="num">654</td><td class="num">0.001</td><td class="num">0.078</td></tr>
+            <tr><td>Fischer–Ramdas mixture</td><td class="num">0.0437</td><td class="num">39</td><td class="num">52</td><td class="num">680</td><td class="num">0.080</td><td class="num">0.375</td></tr>
+            <tr><td>Fischer–Ramdas binomial (MC)</td><td class="num">0.0484</td><td class="num">16</td><td class="num">40</td><td class="num">156</td><td class="num">0.159</td><td class="num">0.401</td></tr>
+            <tr><td><strong>PBSB-fast</strong></td><td class="num">0.0500</td><td class="num">18</td><td class="num">41</td><td class="num">303</td><td class="num">0.112</td><td class="num">0.251</td></tr>
+            <tr class="highlight-row"><td>PBSB-balanced (Default)</td><td class="num">0.0499</td><td class="num">23</td><td class="num">47</td><td class="num">387</td><td class="num">0.071</td><td class="num">0.203</td></tr>
+            <tr><td><strong>PBSB-conservative</strong></td><td class="num">0.0500</td><td class="num">44</td><td class="num">71</td><td class="num">779</td><td class="num">0.014</td><td class="num">0.051</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Preview -->
+  <section id="api" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="api_kicker">Planned Software Release</div>
+        <h2 class="sec-title" data-i18n="api_title">Python Package Interface Preview</h2>
+        <p class="sec-desc" data-i18n="api_desc">
+          Designed as a drop-in companion for scikit-learn workflows with automatic calibration for arbitrary (α, B_max), exact DP auditing, and parallel execution. Source code will be published at github.com/Banstie/pbsb upon paper acceptance.
+        </p>
+      </div>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span>example_breast_cancer.py · Planned Public API (v0.1.0)</span>
+          <button class="copy-btn" type="button" onclick="copyText('api-code', 'toast_code')" data-i18n="btn_copy">Copy</button>
+        </div>
+        <pre id="api-code"><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> pbsb <span class="kw">import</span> ml_permutation_test
+
+X, y = load_breast_cancer(return_X_y=<span class="kw">True</span>)
+res = <span class="fn">ml_permutation_test</span>(
+    RandomForestClassifier(random_state=0),
+    X, y,
+    scoring=<span class="str">"roc_auc"</span>,
+    design=<span class="str">"balanced"</span>,
+    random_state=0,
+)
+<span class="fn">print</span>(res.<span class="fn">summary</span>())
+<span class="cm"># PBSB-balanced: reject H0 at alpha=0.05 (efficacy stop after 46/999 permutations, R=0, saving 95.4%)</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div data-i18n-html="footer_text">
+        PBSB Public Project Overview (<code>Banstie/pbsb-overview</code>) · Full code &amp; citation details will be released at <a href="https://github.com/Banstie/pbsb" target="_blank" rel="noopener">github.com/Banstie/pbsb</a> upon publication.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_overview: "Overview",
+        nav_method: "Method",
+        nav_presets: "Presets",
+        nav_benchmarks: "Benchmarks",
+        nav_api: "API Preview",
+        status_pill: "Manuscript in Preparation · Code Releasing Upon Publication",
+        hero_title: "Calibrated Pointwise Binomial Sequential Boundaries for Fast Permutation Testing of Machine Learning Models",
+        hero_affil: "Pre-publication project overview — full software & bibliographic details will be published upon acceptance.",
+        cta_overview: "GitHub Overview",
+        cta_code_private: "Code (Private · Releasing at Banstie/pbsb)",
+        hero_notice: "<strong>Pre-publication public showcase:</strong> Full Python package source code (<code>pbsb</code>), experiment scripts, curated CSV tables, and auxiliary formal verification scripts are maintained in a private repository prior to publication and will be publicly released at <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a> once the paper is published.",
+        kpi1_l: "Measured Wall-Clock Speed-Up",
+        kpi1_s: "Online MLP & LightGBM benchmarks vs. Fixed-B (B=999)",
+        kpi2_l: "Permutations Saved",
+        kpi2_s: "Across 105 simulation settings & 4 biomedical cohorts",
+        kpi3_l: "Exact Null Size Bound",
+        kpi3_s: "Exact Pólya-urn DP bound; exact-comparison ties only lower it",
+        kpi4_l: "Mean Power Loss",
+        kpi4_s: "0.005 under independent features; ≥99.8% agreement away from α",
+        abs_kicker: "Overview",
+        abs_title: "Summary & Motivation",
+        abs_text: "Permutation tests assess whether a machine learning model predicts better than chance, but each permutation requires refitting the model, making the usual 999 refits costly for neural networks or multi-model studies. We propose Pointwise Binomial Sequential Boundaries (PBSB), a truncated sequential test that stops as soon as the decision is clear. Its boundaries are closed-form binomial quantiles governed by three parameters and calibrated via a one-dimensional search, while paths reaching the full budget without crossing either boundary follow the exhaustive Fixed-B rule. Under exchangeability, the null size of any design is bounded by an exact Pólya-urn absorption probability, and ties with exact comparison can only lower it. For train/test evaluation, permuting labels separately within each part of a stratified split preserves exchangeability. Across 105 simulation settings and four biomedical data sets, the default PBSB-balanced preset kept mean power loss within 0.007 (0.005 under independent features), saved 91–97% of permutations, and ran 7–22× faster than fixed-budget testing.",
+        meth_kicker: "Theoretical Foundation",
+        meth_title: "Four Core Guarantees",
+        meth_desc: "PBSB pairs a simple lookup table with exact finite-horizon probability calculations so practitioners can audit Type I error, expected cost, and Fixed-B discordance before fitting a single model.",
+        c1_t: "Exact Pólya-Urn Size Bound & Tie Safety",
+        c1_p: "Under exchangeability, the null rejection rate of any boundary table is bounded by an exact Pólya-urn absorption probability computed in O(B_max²) time. Counting exact ties as exceedances can only lower Type I error.",
+        c2_t: "Monotone 1D Calibration & Optimality",
+        c2_p: "Decisions are monotone in every parameter. For fixed futility parameters (γ_fut, r_min), calibrating a_eff via 1D search hits size ≤ α while minimizing expected permutations at every true p-value within that one-parameter subfamily.",
+        c3_t: "Stratified Within-Split Exchangeability",
+        c3_p: "In standard train/test evaluation, permuting labels separately within the training split and the held-out test split preserves class counts and exact exchangeability of observed and permuted scores.",
+        c4_t: "Auxiliary Formal & Exact Verification",
+        c4_p: "Complementing the paper's proofs, 14 auxiliary discrete lemmas are machine-checked in pure Lean 4 (zero sorry, zero custom axioms) alongside SymPy Beta-integral and exact Fraction DP audits.",
+        pre_kicker: "Interactive Intuition",
+        pre_title: "Calibrated Presets & Stopping Regions (α = 0.05, B_max = 999)",
+        pre_desc: "Switch between the three calibrated presets to inspect their exact Pólya-urn operating characteristics and see how PBSB stops early in both clear-signal and null regimes.",
+        st_aeff: "Calibrated a_eff",
+        st_fut: "Futility (γ_fut, r_min)",
+        st_size: "Exact Pólya Size",
+        st_eh0: "E[τ] under H₀",
+        st_estr: "E[τ] Strong (p=0.001)",
+        st_disc: "Discordance D(0.05)",
+        bm_kicker: "Empirical Highlights",
+        bm_title: "Comparison Against Existing Sequential Tests & Measured Speed-Up",
+        bm_desc: "Exact Pólya-urn & binomial DP operating characteristics (α = 0.05, B_max = 999) and measured online wall-clock speed-ups on real biomedical datasets.",
+        ch1_t: "Expected Permutations Under H₀ (Lower is Faster)",
+        ch1_s: "Exact DP at α = 0.05, B_max = 999 (bar width on log₁₀ scale)",
+        ch2_t: "Measured Online Wall-Clock Speed-Up (Experiment F3)",
+        ch2_s: "PBSB-balanced (teal) vs. Gandy (gray) relative to Fixed-B (1×)",
+        th_method: "Method (α = 0.05, B_max = 999)",
+        th_size: "Exact Size",
+        th_h0: "E[τ], H₀",
+        th_str: "E[τ], p=0.001",
+        th_p05: "E[τ], p=0.05",
+        api_kicker: "Planned Software Release",
+        api_title: "Python Package Interface Preview",
+        api_desc: "Designed as a drop-in companion for scikit-learn workflows with automatic calibration for arbitrary (α, B_max), exact DP auditing, and parallel execution. Source code will be published at github.com/Banstie/pbsb upon paper acceptance.",
+        btn_copy: "Copy",
+        footer_text: "PBSB Public Project Overview (<code>Banstie/pbsb-overview</code>) · Full code &amp; citation details will be released at <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a> upon publication.",
+        svg_fut: "Futility Region (Early Non-Reject)",
+        svg_cont: "Continue Sampling",
+        svg_eff: "Efficacy Region (Early Reject)",
+        svg_xaxis: "Permutations completed (b)",
+        svg_yaxis: "Exceedances (R_b)",
+        toast_code: "API snippet copied to clipboard!"
+      },
+      zh: {
+        nav_overview: "研究摘要",
+        nav_method: "核心理論",
+        nav_presets: "預設方案",
+        nav_benchmarks: "實證比較",
+        nav_api: "套件介面預覽",
+        status_pill: "論文投稿準備中 · 完整程式碼將於發表後開源",
+        hero_title: "校準點狀二項序貫邊界（PBSB）：加速機器學習模型置換檢定之統計框架",
+        hero_affil: "論文發表前之公開專案介紹頁——完整軟體套件與正式引用資訊將於發表後公開更新。",
+        cta_overview: "GitHub 介紹頁倉庫",
+        cta_code_private: "完整程式碼（私人倉庫 · 發表後公開於 Banstie/pbsb）",
+        hero_notice: "<strong>發表前公開展示說明：</strong>完整 <code>pbsb</code> Python 套件原始碼、模擬與生醫實證重現腳本、整理後 CSV 數據表及輔助形式驗證腳本目前保存於私人倉庫，將於論文正式發表後於 <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a> 全面開源。",
+        kpi1_l: "實測線上時間加速",
+        kpi1_s: "MLP 與 LightGBM 實證計時對照 Fixed-B（B=999）",
+        kpi2_l: "置換次數節省率",
+        kpi2_s: "橫跨 105 組模擬設定與 4 個公開生醫資料集",
+        kpi3_l: "精確型一誤差上界",
+        kpi3_s: "Pólya 甕精確動態規劃控制；精確比較平手僅使誤差更保守",
+        kpi4_l: "平均檢定力損失上界",
+        kpi4_s: "獨立特徵僅 0.005；離界區判決一致率 ≥ 99.8%",
+        abs_kicker: "研究摘要",
+        abs_title: "研究動機與方法概述",
+        abs_text: "標籤置換檢定（permutation test）能以無母數方式檢驗機器學習模型是否顯著優於隨機表現，但每次置換皆需重訓模型，使傳統 999 次置換在類神經網路或多模型研究中成本高昂。我們提出「點狀二項序貫邊界（PBSB）」，在每次置換後比對事前校準的雙側二項分位數邊界，一旦結果明確即提早停止；若走完最大預算仍未觸及早停邊界，則直接採用標準 Fixed-B 規則。在可交換假設下，任意設計的型一誤差皆受限於可精確計算的 Pólya 甕吸收機率，且精確比較下的平手只會降低誤差。在分層切分評估中，分別於訓練集與測試集內部置換標籤即可維持可交換性。橫跨 105 組模擬與 4 個生醫資料集，預設 PBSB-balanced 平均檢定力損失在 0.007 以內（獨立特徵為 0.005），節省 91–97% 置換次數，實際運算時間加速 7–22 倍。",
+        meth_kicker: "理論保證",
+        meth_title: "四大核心數學與實證支柱",
+        meth_desc: "PBSB 結合簡潔的事前查表邊界與精確有限時域機率遞推，讓研究者在訓練任何模型前就能完整檢核型一誤差、期望置換次數與 Fixed-B 歧異率。",
+        c1_t: "精確 Pólya 甕誤差上界與平手保守性",
+        c1_p: "在可交換假設下，任意邊界表之虛無拒絕率受限於 O(B_max²) 動態規劃精確算出之 Pólya 甕吸收機率；將精確平手計為超越只會使型一誤差更低。",
+        c2_t: "單調一維校準與單參數子族最優性",
+        c2_p: "決策對三個參數皆具單調性；固定無效參數 (γ_fut, r_min) 後，一維搜尋即可將效力參數 a_eff 校準至 ≤ α，並在該子族內於每個真實 p 值下最小化期望置換次數。",
+        c3_t: "分層切分內部置換之可交換性",
+        c3_p: "針對標準機器學習分層 train/test 切分，分別在訓練集與測試集內部獨立置換標籤可保留各類別個數，使觀測分數與置換分數嚴格滿足可交換性。",
+        c4_t: "Lean 4 與 SymPy 輔助形式核對",
+        c4_p: "除論文手寫證明外，並以純 Lean 4 核對 14 項抽象／離散輔助引理（零 sorry、零自訂公理），輔以 SymPy Beta 積分與精確有理數（Fraction）動態規劃驗證。",
+        pre_kicker: "互動式直覺展示",
+        pre_title: "三組預校準方案與早停區域示意（α = 0.05, B_max = 999）",
+        pre_desc: "點選下方不同預設方案，即時查看精確 Pólya 甕操作特性與雙側早停邊界如何兼顧速度與決策一致性。",
+        st_aeff: "校準後 a_eff",
+        st_fut: "無效參數 (γ_fut, r_min)",
+        st_size: "精確 Pólya 誤差上界",
+        st_eh0: "H₀ 期望置換次數",
+        st_estr: "強訊號期望次數 (p=0.001)",
+        st_disc: "臨界歧異率 D(0.05)",
+        bm_kicker: "核心實證結果",
+        bm_title: "跨序貫方法精確比較與實際計時加速",
+        bm_desc: "α = 0.05、B_max = 999 下與既有序貫檢定之精確操作特性，以及真實生醫資料線上實測時間加速倍數。",
+        ch1_t: "虛無假設 H₀ 下期望置換次數（越短越快）",
+        ch1_s: "α = 0.05, B_max = 999 精確 DP 結果（長條採 log₁₀ 尺度）",
+        ch2_t: "實測線上實際執行加速倍數（實驗 F3）",
+        ch2_s: "PBSB-balanced（青綠色）vs. Gandy（灰色），相對於 Fixed-B（1×）",
+        th_method: "方法（α = 0.05, B_max = 999）",
+        th_size: "精確誤差",
+        th_h0: "H₀ 次數",
+        th_str: "p=0.001 次數",
+        th_p05: "p=0.05 次數",
+        api_kicker: "預計釋出套件介面",
+        api_title: "Python 套件 API 呼叫預覽",
+        api_desc: "原生相容 scikit-learn 工作流，內建任意 (α, B_max) 自動校準、精確 DP 評估與平行運算。論文接受發表後將於 github.com/Banstie/pbsb 公開完整程式碼。",
+        btn_copy: "複製",
+        footer_text: "PBSB 公開專案介紹頁（<code>Banstie/pbsb-overview</code>）· 完整程式碼與引用資訊將於論文發表後公開於 <a href=\"https://github.com/Banstie/pbsb\" target=\"_blank\" rel=\"noopener\">github.com/Banstie/pbsb</a>。",
+        svg_fut: "無效區域（提早接受 H₀）",
+        svg_cont: "繼續抽樣區",
+        svg_eff: "有效區域（提早拒絕 H₀）",
+        svg_xaxis: "已完成置換次數 (b)",
+        svg_yaxis: "累積超越次數 (R_b)",
+        toast_code: "已複製 API 範例程式碼！"
+      }
+    };
+
+    const PRESETS = {
+      fast: {
+        aeff: "0.1328",
+        fut: "0.10, 1",
+        size: "0.04999",
+        eh0: "18.2",
+        estr: "41",
+        disc: "0.251",
+        // Schematic curve coordinates on 540x310 viewBox (x: 54..514 for b=0..999, y: 256..20 for R=0..80)
+        futLine: "M 58 250 Q 150 202 284 156 T 514 82",
+        futArea: "M 58 250 Q 150 202 284 156 T 514 82 L 514 20 L 54 20 L 54 250 Z",
+        effLine: "M 74 256 Q 190 232 340 184 T 514 134",
+        effArea: "M 74 256 Q 190 232 340 184 T 514 134 L 514 256 Z",
+        sigPath: "M 54 256 L 74 256",
+        sigDot: [74, 256],
+        nullPath: "M 54 256 L 60 242 L 66 232",
+        nullDot: [66, 232],
+        note_en: "PBSB-fast: Fastest early stopping (18.2 null perms, 41 strong-signal perms), ideal for rapid screening of many candidate models or feature subsets.",
+        note_zh: "PBSB-fast：最快早停（H₀ 平均僅 18.2 次、強訊號 41 次），適合多模型或大量特徵子集的快速初篩。"
+      },
+      balanced: {
+        aeff: "0.0994",
+        fut: "0.10, 2",
+        size: "0.04993",
+        eh0: "23.0",
+        estr: "47",
+        disc: "0.203",
+        futLine: "M 62 246 Q 160 198 284 152 T 514 80",
+        futArea: "M 62 246 Q 160 198 284 152 T 514 80 L 514 20 L 54 20 L 54 246 Z",
+        effLine: "M 82 256 Q 200 234 345 188 T 514 138",
+        effArea: "M 82 256 Q 200 234 345 188 T 514 138 L 514 256 Z",
+        sigPath: "M 54 256 L 82 256",
+        sigDot: [82, 256],
+        nullPath: "M 54 256 L 62 238 L 70 226",
+        nullDot: [70, 226],
+        note_en: "PBSB-balanced (Default): Recommended default — 91–97% permutation savings, 7–22× wall-clock speed-up, and mean power loss within 0.007.",
+        note_zh: "PBSB-balanced（預設推薦）：兼顧速度與一致性，節省 91–97% 置換次數、實測加速 7–22×，且平均檢定力損失在 0.007 以內。"
+      },
+      conservative: {
+        aeff: "0.0312",
+        fut: "0.02, 1",
+        size: "0.04999",
+        eh0: "44.5",
+        estr: "71",
+        disc: "0.051",
+        futLine: "M 70 234 Q 175 184 295 138 T 514 62",
+        futArea: "M 70 234 Q 175 184 295 138 T 514 62 L 514 20 L 54 20 L 54 234 Z",
+        effLine: "M 104 256 Q 228 238 368 196 T 514 147",
+        effArea: "M 104 256 Q 228 238 368 196 T 514 147 L 514 256 Z",
+        sigPath: "M 54 256 L 104 256",
+        sigDot: [104, 256],
+        nullPath: "M 54 256 L 66 232 L 78 214",
+        nullDot: [78, 214],
+        note_en: "PBSB-conservative: Tightest Fixed-B agreement among aggressive dual-boundary rules (D(0.05) = 0.051, D(0.03) = 0.014; 20/20 on borderline ILPD) while still 5–15× faster.",
+        note_zh: "PBSB-conservative：極貼近 Fixed-B 判決（D(0.05) 僅 0.051、臨界 ILPD 達 20/20 一致），同時仍保有 5–15× 實測加速。"
+      }
+    };
+
+    let currentLang = "en";
+    let currentPreset = "balanced";
+
+    function renderPreset() {
+      const p = PRESETS[currentPreset];
+      document.getElementById("val-aeff").textContent = p.aeff;
+      document.getElementById("val-fut").textContent = p.fut;
+      document.getElementById("val-size").textContent = p.size;
+      document.getElementById("val-eh0").textContent = p.eh0;
+      document.getElementById("val-estr").textContent = p.estr;
+      document.getElementById("val-disc").textContent = p.disc;
+      document.getElementById("val-note").textContent = currentLang === "zh" ? p.note_zh : p.note_en;
+
+      document.getElementById("svg-fut-line").setAttribute("d", p.futLine);
+      document.getElementById("svg-fut-area").setAttribute("d", p.futArea);
+      document.getElementById("svg-eff-line").setAttribute("d", p.effLine);
+      document.getElementById("svg-eff-area").setAttribute("d", p.effArea);
+      document.getElementById("svg-sig-path").setAttribute("d", p.sigPath);
+      document.getElementById("svg-sig-dot").setAttribute("cx", p.sigDot[0]);
+      document.getElementById("svg-sig-dot").setAttribute("cy", p.sigDot[1]);
+      document.getElementById("svg-null-path").setAttribute("d", p.nullPath);
+      document.getElementById("svg-null-dot").setAttribute("cx", p.nullDot[0]);
+      document.getElementById("svg-null-dot").setAttribute("cy", p.nullDot[1]);
+
+      document.querySelectorAll(".preset-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === currentPreset);
+      });
+    }
+
+    function selectPreset(name) {
+      currentPreset = name;
+      renderPreset();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.getElementById("lbl-fut").textContent = dict.svg_fut;
+      document.getElementById("lbl-cont").textContent = dict.svg_cont;
+      document.getElementById("lbl-eff").textContent = dict.svg_eff;
+      document.getElementById("lbl-xaxis").textContent = dict.svg_xaxis;
+      document.getElementById("lbl-yaxis").textContent = dict.svg_yaxis;
+      renderPreset();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(id, toastKey) {
+      const text = document.getElementById(id).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(I18N[currentLang][toastKey]));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(I18N[currentLang][toastKey]);
+      }
+    }
+
+    renderPreset();
+  </script>
+</body>
+</html>
